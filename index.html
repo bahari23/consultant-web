@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Web Solutions — Africa's Premier Business & Finance Partner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #021B35;
+    --navy-mid: #0C447C;
+    --blue: #185FA5;
+    --blue-light: #378ADD;
+    --sky: #85B7EB;
+    --gold: #EF9F27;
+    --gold-dark: #BA7517;
+    --gold-pale: #FAEEDA;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --cream: #FAF8F4;
+    --white: #ffffff;
+    --gray: #888780;
+    --border: rgba(255,255,255,0.08);
+    --border-light: rgba(0,0,0,0.07);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 72px;
+    background: rgba(2,27,53,0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    height: 60px;
+    background: rgba(2,27,53,0.99);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark span {
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 700;
+    color: var(--navy);
+  }
+  .nav-brand-text { line-height: 1.1; }
+  .nav-brand-text strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+  .nav-brand-text em {
+    font-style: normal;
+    font-size: 10px; font-weight: 400;
+    color: var(--sky);
+    letter-spacing: 2px;
+    font-family: var(--font-mono);
+  }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px; font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy);
+    border: none; cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 13px; font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #f5ae45; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: all 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 48px 80px;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(55,138,221,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(55,138,221,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-accent {
+    position: absolute; top: -120px; right: -80px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(24,95,165,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-accent-2 {
+    position: absolute; bottom: -100px; left: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(239,159,39,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 760px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(239,159,39,0.12);
+    border: 1px solid rgba(239,159,39,0.3);
+    border-radius: 2px;
+    padding: 6px 14px;
+    margin-bottom: 32px;
+  }
+  .hero-badge span {
+    font-family: var(--font-mono);
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero h1 strong {
+    font-weight: 600;
+    display: block;
+  }
+  .hero-sub {
+    font-size: 16px; font-weight: 300;
+    color: var(--sky);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    border: none; cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 14px; font-weight: 500;
+    padding: 14px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #f5ae45; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 14px; font-weight: 400;
+    padding: 14px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--sky); color: var(--sky); }
+  .hero-stats {
+    display: flex; gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 36px; font-weight: 600;
+    color: var(--gold);
+  }
+  .hero-stat-label {
+    font-size: 12px; font-weight: 400;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+  }
+  .hero-right {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 42%;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-visual {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #0C447C 0%, #021B35 60%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-hex-grid {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-logo-large {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+  }
+  .hex-logo {
+    width: 160px; height: 160px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hex-logo-inner {
+    font-family: var(--font-display);
+    font-size: 72px; font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .hex-rings {
+    position: absolute;
+    width: 300px; height: 300px;
+    border: 1px solid rgba(239,159,39,0.15);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    animation: ringPulse 3s ease-in-out infinite;
+  }
+  .hex-rings-2 {
+    width: 420px; height: 420px;
+    animation-delay: 0.5s;
+  }
+  .hex-rings-3 {
+    width: 540px; height: 540px;
+    animation-delay: 1s;
+  }
+  @keyframes ringPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--gold);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex; gap: 0;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 16px;
+    padding: 0 32px;
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 400;
+    color: var(--navy);
+    letter-spacing: 1px;
+  }
+  .ticker-item::after {
+    content: '◆';
+    font-size: 8px;
+    opacity: 0.5;
+  }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 96px 48px; }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 3px;
+    color: var(--blue-light);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .about-content .section-title { margin-bottom: 24px; }
+  .about-content p {
+    font-size: 15px; line-height: 1.9;
+    color: #444; margin-bottom: 16px;
+  }
+  .about-content p:last-of-type { margin-bottom: 32px; }
+  .about-visual {
+    background: var(--navy);
+    border-radius: 2px;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(239,159,39,0.2) 0%, transparent 70%);
+  }
+  .about-pillars { display: flex; flex-direction: column; gap: 24px; }
+  .pillar {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pillar:last-child { border-bottom: none; padding-bottom: 0; }
+  .pillar-icon {
+    width: 40px; height: 40px;
+    background: rgba(239,159,39,0.15);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .pillar-title {
+    font-family: var(--font-display);
+    font-size: 17px; font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .pillar-desc {
+    font-size: 13px; color: var(--sky); line-height: 1.6;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--cream); }
+  .services-intro { max-width: 1200px; margin: 0 auto 56px; }
+  .services-intro .section-title { margin-bottom: 16px; }
+  .services-intro p { font-size: 15px; color: var(--gray); max-width: 540px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+    max-width: 1200px; margin: 0 auto;
+    background: var(--border-light);
+  }
+  .svc {
+    background: var(--white);
+    padding: 36px 32px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .svc::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.3s;
+  }
+  .svc:hover { background: var(--navy); }
+  .svc:hover::before { height: 100%; }
+  .svc:hover .svc-num { color: rgba(255,255,255,0.1); }
+  .svc:hover .svc-title { color: var(--white); }
+  .svc:hover .svc-desc { color: var(--sky); }
+  .svc:hover .svc-icon-wrap { background: rgba(239,159,39,0.15); }
+  .svc:hover .svc-icon-wrap .svc-icon-char { filter: brightness(10); }
+  .svc-num {
+    font-family: var(--font-mono);
+    font-size: 11px; color: var(--sky);
+    letter-spacing: 1px; margin-bottom: 20px;
+    transition: color 0.3s;
+  }
+  .svc-icon-wrap {
+    width: 44px; height: 44px;
+    background: #F0F4F8;
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    transition: background 0.3s;
+  }
+  .svc-icon-char { font-size: 22px; transition: filter 0.3s; }
+  .svc-title {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 600;
+    line-height: 1.25;
+    color: var(--navy);
+    margin-bottom: 10px;
+    transition: color 0.3s;
+  }
+  .svc-desc {
+    font-size: 13px; line-height: 1.7;
+    color: var(--gray);
+    transition: color 0.3s;
+  }
+  .svc-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 20px;
+  }
+  .svc-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    background: var(--cream);
+    color: var(--navy-mid);
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+    transition: background 0.3s, color 0.3s;
+  }
+  .svc:hover .svc-tag {
+    background: rgba(239,159,39,0.15);
+    color: var(--gold);
+  }
+
+  /* ── WHY US ── */
+  .whyus { background: var(--navy); color: var(--white); }
+  .whyus-inner { max-width: 1200px; margin: 0 auto; }
+  .whyus-inner .section-label { color: var(--gold); }
+  .whyus-inner .section-title { color: var(--white); margin-bottom: 64px; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+  .why-card { position: relative; }
+  .why-card-num {
+    font-family: var(--font-display);
+    font-size: 80px; font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    position: absolute; top: -20px; left: -8px;
+    line-height: 1; pointer-events: none;
+  }
+  .why-card-icon { font-size: 28px; margin-bottom: 16px; }
+  .why-card-title {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .why-card-desc {
+    font-size: 14px; line-height: 1.8;
+    color: rgba(255,255,255,0.5);
+  }
+  .why-divider { width: 40px; height: 2px; background: var(--gold); margin-bottom: 20px; }
+
+  /* ── AFRICA FOCUS ── */
+  .africa { background: var(--white); }
+  .africa-inner { max-width: 1200px; margin: 0 auto; }
+  .africa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 56px; }
+  .africa-map-wrap {
+    background: var(--navy);
+    border-radius: 2px; padding: 48px;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 360px; position: relative; overflow: hidden;
+  }
+  .africa-map-text {
+    font-family: var(--font-display);
+    font-size: 120px; font-weight: 700;
+    color: rgba(255,255,255,0.05);
+    position: absolute;
+    line-height: 1;
+  }
+  .africa-commodities { display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; width: 100%; }
+  .commodity {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .commodity:hover { background: rgba(239,159,39,0.08); }
+  .commodity-name { font-size: 14px; font-weight: 400; color: var(--white); }
+  .commodity-tag {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--gold); letter-spacing: 1px;
+  }
+  .africa-content p {
+    font-size: 15px; line-height: 1.9; color: #444; margin-bottom: 20px;
+  }
+  .africa-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .africa-highlight {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    padding: 16px 20px;
+    border-radius: 0 2px 2px 0;
+  }
+  .africa-highlight strong {
+    display: block; font-size: 13px; font-weight: 500; color: #085041; margin-bottom: 4px;
+  }
+  .africa-highlight span { font-size: 12px; color: #0F6E56; }
+
+  /* ── FINANCING ── */
+  .financing { background: var(--cream); }
+  .financing-inner { max-width: 1200px; margin: 0 auto; }
+  .financing-inner .section-title { margin-bottom: 56px; }
+  .fin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+  .fin-card {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 2px; padding: 32px 28px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .fin-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .fin-card-icon { font-size: 28px; margin-bottom: 16px; }
+  .fin-card-title {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 600;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .fin-card-desc { font-size: 13px; line-height: 1.7; color: var(--gray); }
+
+  /* ── GREEN ENERGY ── */
+  .green { background: var(--navy); position: relative; overflow: hidden; }
+  .green::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(29,158,117,0.15) 0%, transparent 60%);
+  }
+  .green-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .green-inner .section-label { color: var(--teal); }
+  .green-inner .section-title { color: var(--white); margin-bottom: 56px; }
+  .green-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .green-card {
+    border: 1px solid rgba(29,158,117,0.2);
+    border-radius: 2px; padding: 36px 28px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .green-card:hover { background: rgba(29,158,117,0.08); border-color: var(--teal); }
+  .green-card-icon { font-size: 40px; margin-bottom: 20px; }
+  .green-card-title {
+    font-family: var(--font-display);
+    font-size: 24px; font-weight: 600;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .green-card-desc { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+  .green-tag {
+    display: inline-block;
+    background: rgba(29,158,117,0.2);
+    color: #5DCAA5;
+    font-family: var(--font-mono); font-size: 10px;
+    padding: 4px 10px; border-radius: 2px; letter-spacing: 1px;
+  }
+
+  /* ── PROCESS ── */
+  .process { background: var(--white); }
+  .process-inner { max-width: 1200px; margin: 0 auto; }
+  .process-inner .section-title { margin-bottom: 64px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 0; right: 0;
+    height: 1px; background: var(--border-light);
+    z-index: 0;
+  }
+  .step { padding: 0 24px 0 0; position: relative; z-index: 1; }
+  .step-dot {
+    width: 56px; height: 56px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 700;
+    color: var(--navy);
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 600;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .step-desc { font-size: 13px; line-height: 1.7; color: var(--gray); }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--navy); color: var(--white); }
+  .contact-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  }
+  .contact-info .section-label { color: var(--gold); }
+  .contact-info .section-title { color: var(--white); margin-bottom: 24px; }
+  .contact-info p { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 40px; }
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 14px; }
+  .contact-detail-icon {
+    width: 36px; height: 36px;
+    background: rgba(239,159,39,0.15);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .contact-detail-text strong { display: block; font-size: 13px; color: var(--gold); margin-bottom: 2px; }
+  .contact-detail-text span { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .contact-form { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 2px; padding: 40px; }
+  .contact-form h3 {
+    font-family: var(--font-display);
+    font-size: 24px; font-weight: 600;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 12px; font-weight: 500;
+    color: rgba(255,255,255,0.4); letter-spacing: 1px;
+    margin-bottom: 8px; font-family: var(--font-mono);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px; padding: 12px 14px;
+    font-family: var(--font-body);
+    font-size: 14px; color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select { color: rgba(255,255,255,0.6); }
+  .form-group select option { background: var(--navy); color: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; padding: 14px;
+    background: var(--gold); color: var(--navy);
+    border: none; border-radius: 2px; cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 15px; font-weight: 500;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: #f5ae45; }
+  .form-success {
+    display: none; text-align: center; padding: 32px;
+  }
+  .form-success.show { display: block; }
+  .form-success p { color: var(--sky); font-size: 15px; }
+  .form-success .success-icon { font-size: 40px; margin-bottom: 12px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #010F1F;
+    padding: 60px 48px 32px;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand { }
+  .footer-brand .nav-logo { margin-bottom: 16px; }
+  .footer-brand p { font-size: 13px; line-height: 1.8; max-width: 280px; }
+  .footer-col h4 {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block; font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 12px; }
+  .footer-bottom-links { display: flex; gap: 24px; }
+  .footer-bottom-links a {
+    font-size: 12px; color: rgba(255,255,255,0.3);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-bottom-links a:hover { color: var(--white); }
+
+  /* ── MOBILE MENU ── */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: var(--navy); padding: 100px 32px 48px;
+    flex-direction: column; gap: 24px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 32px; font-weight: 400;
+    color: var(--white); text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .mobile-cta {
+    margin-top: 16px;
+    display: inline-block;
+    background: var(--gold); color: var(--navy);
+    padding: 14px 32px; font-size: 16px;
+    font-family: var(--font-body); font-weight: 500;
+    text-align: center; border-radius: 4px;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 72px 24px; }
+    .hero { padding: 100px 24px 64px; }
+    .hero-right { display: none; }
+    .hero h1 { font-size: 48px; }
+    .hero-stats { gap: 32px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .africa-grid { grid-template-columns: 1fr; }
+    .green-grid { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 48px; }
+    .steps::before { display: none; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: span 2; }
+  }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 36px; }
+    .hero-stats { flex-direction: column; gap: 20px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .green-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-brand { grid-column: span 1; }
+    .africa-highlights { grid-template-columns: 1fr; }
+    footer { padding: 48px 24px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#africa" onclick="closeMobile()">Africa Trade</a>
+  <a href="#financing" onclick="closeMobile()">Financing</a>
+  <a href="#green" onclick="closeMobile()">Green Energy</a>
+  <a href="#contact" onclick="closeMobile()" class="mobile-cta">Get Consultation</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark"><span>P</span></div>
+    <div class="nav-brand-text">
+      <strong>Prime Web Solutions</strong>
+      <em>AFRICA'S BUSINESS PARTNER</em>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#africa">Africa Trade</a>
+    <a href="#financing">Financing</a>
+    <a href="#green">Green Energy</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Consultation</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-accent-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>AFRICA'S PREMIER BUSINESS &amp; FINANCE PARTNER</span>
+    </div>
+    <h1>
+      Empowering Business<br>
+      Through <em>Strategic</em><br>
+      <strong>Finance &amp; Trade</strong>
+    </h1>
+    <p class="hero-sub">From investment planning to PPP projects, commodity trading to green energy — we deliver end-to-end business solutions across Africa and global markets.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Our Services</a>
+      <a href="#contact" class="btn-outline">Book Free Consultation</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">15+</div>
+        <div class="hero-stat-label">BUSINESS UNITS</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">200+</div>
+        <div class="hero-stat-label">PROJECTS FUNDED</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">18</div>
+        <div class="hero-stat-label">AFRICAN MARKETS</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">$2B+</div>
+        <div class="hero-stat-label">DEALS FACILITATED</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-hex-grid">
+        <div class="hex-rings hex-rings-3"></div>
+        <div class="hex-rings hex-rings-2"></div>
+        <div class="hex-rings"></div>
+      </div>
+      <div class="hero-logo-large">
+        <div class="hex-logo"><div class="hex-logo-inner">P</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span class="ticker-item">Investment Planning</span>
+    <span class="ticker-item">Trade Partnerships</span>
+    <span class="ticker-item">Procurement & Tenders</span>
+    <span class="ticker-item">Import Export Financing</span>
+    <span class="ticker-item">Project Management</span>
+    <span class="ticker-item">Venture Financing</span>
+    <span class="ticker-item">PPP Projects</span>
+    <span class="ticker-item">EPZ Trade Zones</span>
+    <span class="ticker-item">Africa Commodities</span>
+    <span class="ticker-item">Green Energy</span>
+    <span class="ticker-item">Title Deed Loans</span>
+    <span class="ticker-item">Franchise Consultancy</span>
+    <span class="ticker-item">Investment Planning</span>
+    <span class="ticker-item">Trade Partnerships</span>
+    <span class="ticker-item">Procurement & Tenders</span>
+    <span class="ticker-item">Import Export Financing</span>
+    <span class="ticker-item">Project Management</span>
+    <span class="ticker-item">Venture Financing</span>
+    <span class="ticker-item">PPP Projects</span>
+    <span class="ticker-item">EPZ Trade Zones</span>
+    <span class="ticker-item">Africa Commodities</span>
+    <span class="ticker-item">Green Energy</span>
+    <span class="ticker-item">Title Deed Loans</span>
+    <span class="ticker-item">Franchise Consultancy</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-content reveal">
+      <span class="section-label">WHO WE ARE</span>
+      <h2 class="section-title">Built for Africa.<br><em>Wired for growth.</em></h2>
+      <p>Prime Web Solutions is a full-service business consultancy and financing house operating across Africa's most dynamic markets. We bridge the gap between ambitious entrepreneurs and the capital, partnerships, and strategy they need to scale.</p>
+      <p>With over 15 specialist business units, we serve SMEs, corporates, government entities, and international investors seeking Africa-focused opportunities in trade, infrastructure, energy, and beyond.</p>
+      <a href="#contact" class="btn-primary">Start a Conversation</a>
+    </div>
+    <div class="about-visual reveal reveal-delay-2">
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🎯</div>
+          <div>
+            <div class="pillar-title">Strategic Precision</div>
+            <div class="pillar-desc">Every engagement begins with deep analysis — market, risk, and opportunity assessment before any recommendation.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🌍</div>
+          <div>
+            <div class="pillar-title">Pan-African Reach</div>
+            <div class="pillar-desc">Active in 18+ African markets with established relationships across government, finance, and industry sectors.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">⚡</div>
+          <div>
+            <div class="pillar-title">End-to-End Execution</div>
+            <div class="pillar-desc">We don't just advise — we structure, finance, and implement alongside you until the project is delivered.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-intro reveal">
+    <span class="section-label">WHAT WE DO</span>
+    <h2 class="section-title">15 Specialist<br><em>Business Units</em></h2>
+    <p>A comprehensive suite of services covering every dimension of business growth, trade, and financing across Africa.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc reveal">
+      <div class="svc-num">01</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">📊</div></div>
+      <div class="svc-title">Investment Planning &amp; Consulting</div>
+      <div class="svc-desc">Strategic investment advisory, portfolio structuring, and long-term growth planning for businesses, family offices, and high-net-worth individuals.</div>
+      <div class="svc-tags"><span class="svc-tag">Portfolio</span><span class="svc-tag">Advisory</span><span class="svc-tag">Wealth</span></div>
+    </div>
+    <div class="svc reveal reveal-delay-1">
+      <div class="svc-num">02</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">🤝</div></div>
+      <div class="svc-title">Trade Partnerships &amp; Joint Ventures</div>
+      <div class="svc-desc">Structuring joint ventures, trade alliances, and family business development strategies for sustainable long-term partnerships.</div>
+      <div class="svc-tags"><span class="svc-tag">JV</span><span class="svc-tag">Family Business</span><span class="svc-tag">Strategy</span></div>
+    </div>
+    <div class="svc reveal reveal-delay-2">
+      <div class="svc-num">03</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">📋</div></div>
+      <div class="svc-title">Procurement, Supply Contracts &amp; Tenders</div>
+      <div class="svc-desc">End-to-end procurement strategy, supply contract negotiation, and tender management for government and corporate clients.</div>
+      <div class="svc-tags"><span class="svc-tag">Procurement</span><span class="svc-tag">Government</span><span class="svc-tag">Supply Chain</span></div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-num">04</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">🚢</div></div>
+      <div class="svc-title">Import Export Trade Financing &amp; Strategy</div>
+      <div class="svc-desc">Trade finance instruments, letters of credit, cross-border logistics advisory, and import/export strategy development.</div>
+      <div class="svc-tags"><span class="svc-tag">Trade Finance</span><span class="svc-tag">Logistics</span><span class="svc-tag">Cross-border</span></div>
+    </div>
+    <div class="svc reveal reveal-delay-1">
+      <div class="svc-num">05</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">📝</div></div>
+      <div class="svc-title">Tenders Financing &amp; Reassigned Contracts</div>
+      <div class="svc-desc">Financing solutions for active government and private tenders, including reassigned and transferred contracts and concessions.</div>
+      <div class="svc-tags"><span class="svc-tag">Tender Bonds</span><span class="svc-tag">Contract Finance</span></div>
+    </div>
+    <div class="svc reveal reveal-delay-2">
+      <div class="svc-num">06</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">🏗️</div></div>
+      <div class="svc-title">Project Management &amp; Financing</div>
+      <div class="svc-desc">Full project lifecycle management paired with tailored financing structures — from feasibility to commissioning and handover.</div>
+      <div class="svc-tags"><span class="svc-tag">PM</span><span class="svc-tag">Feasibility</span><span class="svc-tag">Commissioning</span></div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-num">07</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">💹</div></div>
+      <div class="svc-title">Crowdfunding, Venture &amp; Equity Financing</div>
+      <div class="svc-desc">Debt funding, equity financing, venture capital structuring, project finance, and crowdfunding campaign management.</div>
+      <div class="svc-tags"><span class="svc-tag">VC</span><span class="svc-tag">Equity</span><span class="svc-tag">Crowdfunding</span></div>
+    </div>
+    <div class="svc reveal reveal-delay-1">
+      <div class="svc-num">08</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">🏛️</div></div>
+      <div class="svc-title">PPP — Public Private Partnerships</div>
+      <div class="svc-desc">Structuring, advisory, and transaction management for public-private partnership projects across infrastructure, healthcare, and utilities.</div>
+      <div class="svc-tags"><span class="svc-tag">Infrastructure</span><span class="svc-tag">Government</span><span class="svc-tag">PPP</span></div>
+    </div>
+    <div class="svc reveal reveal-delay-2">
+      <div class="svc-num">09</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">🗺️</div></div>
+      <div class="svc-title">EPZ Trade Zoning Projects</div>
+      <div class="svc-desc">Export processing zone strategy, investment facilitation, setup advisory, and regulatory compliance for EPZ participants.</div>
+      <div class="svc-tags"><span class="svc-tag">EPZ</span><span class="svc-tag">Regulatory</span><span class="svc-tag">Export</span></div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-num">10</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">🏭</div></div>
+      <div class="svc-title">Factory Construction &amp; Value Addition Financing</div>
+      <div class="svc-desc">Financing and advisory for industrial plants, food processing facilities, and value-addition projects across African markets.</div>
+      <div class="svc-tags"><span class="svc-tag">Manufacturing</span><span class="svc-tag">Agro-processing</span></div>
+    </div>
+    <div class="svc reveal reveal-delay-1">
+      <div class="svc-num">11</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">🏪</div></div>
+      <div class="svc-title">Franchise Business Structure Consultancy</div>
+      <div class="svc-desc">Franchise model design, licensing strategy, territory planning, and expansion consultancy for local and international brands.</div>
+      <div class="svc-tags"><span class="svc-tag">Franchise</span><span class="svc-tag">Licensing</span><span class="svc-tag">Expansion</span></div>
+    </div>
+    <div class="svc reveal reveal-delay-2">
+      <div class="svc-num">12</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">🌾</div></div>
+      <div class="svc-title">Africa Commodity Trading</div>
+      <div class="svc-desc">Sourcing, trading, and export facilitation for dry cereals, edible oils, sisal, metals, and minerals across African commodity markets.</div>
+      <div class="svc-tags"><span class="svc-tag">Cereals</span><span class="svc-tag">Metals</span><span class="svc-tag">Minerals</span></div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-num">13</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">🔭</div></div>
+      <div class="svc-title">Strategic Management &amp; Analysis</div>
+      <div class="svc-desc">Business reviews, strategic planning, competitive analysis, performance measurement, and strategy implementation support.</div>
+      <div class="svc-tags"><span class="svc-tag">Strategy</span><span class="svc-tag">Analysis</span><span class="svc-tag">Implementation</span></div>
+    </div>
+    <div class="svc reveal reveal-delay-1">
+      <div class="svc-num">14</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">🏠</div></div>
+      <div class="svc-title">Title Deed Loans &amp; Financing</div>
+      <div class="svc-desc">Asset-backed lending using title deeds as collateral for business capital, working capital, and project development financing.</div>
+      <div class="svc-tags"><span class="svc-tag">Real Estate</span><span class="svc-tag">Collateral</span><span class="svc-tag">Lending</span></div>
+    </div>
+    <div class="svc reveal reveal-delay-2">
+      <div class="svc-num">15</div>
+      <div class="svc-icon-wrap"><div class="svc-icon-char">⚡</div></div>
+      <div class="svc-title">Green Energy Projects Consultancy</div>
+      <div class="svc-desc">Hydro, solar, and wind energy project advisory, environmental impact assessment, financing, and full implementation support.</div>
+      <div class="svc-tags"><span class="svc-tag">Solar</span><span class="svc-tag">Hydro</span><span class="svc-tag">Wind</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="whyus" id="why">
+  <div class="whyus-inner">
+    <span class="section-label">WHY PRIME WEB SOLUTIONS</span>
+    <h2 class="section-title reveal" style="color:white">The partner that<br><em>delivers results.</em></h2>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-card-num">01</div>
+        <div class="why-divider"></div>
+        <div class="why-card-icon">🌍</div>
+        <div class="why-card-title">Pan-African Expertise</div>
+        <div class="why-card-desc">Deep roots in 18+ African markets with established government and private sector relationships that open doors others cannot.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-num">02</div>
+        <div class="why-divider"></div>
+        <div class="why-card-icon">💰</div>
+        <div class="why-card-title">End-to-End Financing</div>
+        <div class="why-card-desc">From equity to debt, crowdfunding to PPP — we structure and source the right financing instrument for every stage of your business.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-num">03</div>
+        <div class="why-divider"></div>
+        <div class="why-card-icon">🎯</div>
+        <div class="why-card-title">15 Specialist Units</div>
+        <div class="why-card-desc">Unlike generalist consultancies, we bring dedicated specialist teams to each business unit — deep expertise in every engagement.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card-num">04</div>
+        <div class="why-divider"></div>
+        <div class="why-card-icon">🔄</div>
+        <div class="why-card-title">Full Lifecycle Support</div>
+        <div class="why-card-desc">We stay with you from concept to completion — strategy, financing, implementation, and ongoing performance management.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-num">05</div>
+        <div class="why-divider"></div>
+        <div class="why-card-icon">📈</div>
+        <div class="why-card-title">Proven Track Record</div>
+        <div class="why-card-desc">Over $2 billion in deals facilitated across trade, infrastructure, energy, and commodity markets since inception.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-num">06</div>
+        <div class="why-divider"></div>
+        <div class="why-card-icon">🤝</div>
+        <div class="why-card-title">Trusted Partnerships</div>
+        <div class="why-card-desc">A wide network of financial institutions, development banks, government agencies, and global trading houses at your disposal.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFRICA FOCUS -->
+<section class="africa" id="africa">
+  <div class="africa-inner">
+    <span class="section-label reveal">AFRICA COMMODITY TRADING</span>
+    <h2 class="section-title reveal">Trading Africa's<br><em>Finest Commodities</em></h2>
+    <div class="africa-grid">
+      <div class="africa-map-wrap reveal">
+        <div class="africa-map-text">AFR</div>
+        <div class="africa-commodities">
+          <div class="commodity"><span class="commodity-name">🌽 Dry Cereals — Maize, Wheat, Sorghum</span><span class="commodity-tag">TRADING</span></div>
+          <div class="commodity"><span class="commodity-name">🛢️ Edible Oils — Sunflower, Palm, Soya</span><span class="commodity-tag">TRADING</span></div>
+          <div class="commodity"><span class="commodity-name">🌿 Sisal Fibre &amp; Derivatives</span><span class="commodity-tag">EXPORT</span></div>
+          <div class="commodity"><span class="commodity-name">⛏️ Metals — Copper, Gold, Aluminium</span><span class="commodity-tag">SOURCING</span></div>
+          <div class="commodity"><span class="commodity-name">💎 Minerals — Rare Earths &amp; Industrial</span><span class="commodity-tag">EXPORT</span></div>
+        </div>
+      </div>
+      <div class="africa-content reveal reveal-delay-1">
+        <p>We are one of Africa's most active commodity trading and facilitation houses, connecting local producers with regional and international buyers across five major commodity categories.</p>
+        <p>Our end-to-end trade support covers sourcing, quality assurance, logistics, documentation, trade financing, and final delivery — giving both buyers and sellers confidence at every step.</p>
+        <div class="africa-highlights">
+          <div class="africa-highlight">
+            <strong>Farm-to-Export</strong>
+            <span>Direct sourcing from producer cooperatives and large-scale farmers</span>
+          </div>
+          <div class="africa-highlight">
+            <strong>Trade Financing</strong>
+            <span>Letters of credit, advance payment guarantees, and trade bonds</span>
+          </div>
+          <div class="africa-highlight">
+            <strong>Quality Assurance</strong>
+            <span>International grading standards and third-party certification</span>
+          </div>
+          <div class="africa-highlight">
+            <strong>Logistics Support</strong>
+            <span>Freight, warehousing, customs clearance, and delivery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCING OPTIONS -->
+<section class="financing" id="financing">
+  <div class="financing-inner">
+    <span class="section-label reveal">FINANCING SOLUTIONS</span>
+    <h2 class="section-title reveal">Capital structured<br><em>for every need.</em></h2>
+    <div class="fin-grid">
+      <div class="fin-card reveal">
+        <div class="fin-card-icon">🏦</div>
+        <div class="fin-card-title">Debt Funding</div>
+        <div class="fin-card-desc">Structured loan facilities, term loans, revolving credit lines, and mezzanine debt solutions for business expansion.</div>
+      </div>
+      <div class="fin-card reveal reveal-delay-1">
+        <div class="fin-card-icon">📈</div>
+        <div class="fin-card-title">Equity Financing</div>
+        <div class="fin-card-desc">Private equity placement, equity crowdfunding, and investor matching for growth-stage and early-stage businesses.</div>
+      </div>
+      <div class="fin-card reveal reveal-delay-2">
+        <div class="fin-card-icon">🌐</div>
+        <div class="fin-card-title">Venture Financing</div>
+        <div class="fin-card-desc">Venture capital access and angel investor introductions for high-growth potential startups and scale-ups.</div>
+      </div>
+      <div class="fin-card reveal">
+        <div class="fin-card-icon">🏗️</div>
+        <div class="fin-card-title">Project Finance</div>
+        <div class="fin-card-desc">Ring-fenced project financing structures for infrastructure, energy, and industrial development projects.</div>
+      </div>
+      <div class="fin-card reveal reveal-delay-1">
+        <div class="fin-card-icon">🤲</div>
+        <div class="fin-card-title">Crowdfunding</div>
+        <div class="fin-card-desc">Campaign strategy, platform selection, and investor relations for reward, equity, and donation-based crowdfunding.</div>
+      </div>
+      <div class="fin-card reveal reveal-delay-2">
+        <div class="fin-card-icon">🏠</div>
+        <div class="fin-card-title">Title Deed Loans</div>
+        <div class="fin-card-desc">Fast-access capital secured against title deeds, ideal for working capital, project deposits, and tender bonds.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GREEN ENERGY -->
+<section class="green" id="green">
+  <div class="green-inner">
+    <span class="section-label">GREEN ENERGY</span>
+    <h2 class="section-title reveal" style="color:white">Africa's renewable<br><em style="color:#5DCAA5">energy future.</em></h2>
+    <div class="green-grid">
+      <div class="green-card reveal">
+        <div class="green-card-icon">💧</div>
+        <div class="green-card-title">Hydro Power</div>
+        <div class="green-card-desc">Feasibility studies, environmental assessments, financing, and full project implementation for run-of-river and dam hydro power projects across East and Central Africa.</div>
+        <span class="green-tag">HYDRO ENERGY</span>
+      </div>
+      <div class="green-card reveal reveal-delay-1">
+        <div class="green-card-icon">☀️</div>
+        <div class="green-card-title">Solar Energy</div>
+        <div class="green-card-desc">Grid-tied and off-grid solar installations, solar parks, agrivoltaics, and rooftop solar advisory for commercial, industrial, and government clients.</div>
+        <span class="green-tag">SOLAR ENERGY</span>
+      </div>
+      <div class="green-card reveal reveal-delay-2">
+        <div class="green-card-icon">💨</div>
+        <div class="green-card-title">Wind Energy</div>
+        <div class="green-card-desc">Wind resource assessment, turbine procurement advisory, wind farm development, and power purchase agreement structuring for utility-scale projects.</div>
+        <span class="green-tag">WIND ENERGY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <span class="section-label reveal">HOW WE WORK</span>
+    <h2 class="section-title reveal">From first call to<br><em>final delivery.</em></h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-dot">01</div>
+        <div class="step-title">Discovery</div>
+        <div class="step-desc">Free initial consultation to understand your goals, assess your situation, and identify the right business units to engage.</div>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-dot">02</div>
+        <div class="step-title">Strategy</div>
+        <div class="step-desc">Our specialist team develops a tailored roadmap with clear milestones, financing structures, and expected outcomes.</div>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-dot">03</div>
+        <div class="step-title">Execution</div>
+        <div class="step-desc">We implement alongside you — sourcing partners, arranging financing, managing procurement, and driving progress.</div>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-dot">04</div>
+        <div class="step-title">Growth</div>
+        <div class="step-desc">Ongoing performance review, strategic adjustments, and continued support to ensure sustained growth and returns.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <span class="section-label">GET IN TOUCH</span>
+      <h2 class="section-title" style="color:white">Let's build something<br><em>extraordinary.</em></h2>
+      <p>Whether you're looking to finance a project, enter a new market, trade commodities, or restructure your business — our specialists are ready to help.</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <strong>Office</strong>
+            <span>Nairobi, Kenya | Pan-Africa Operations</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <strong>Phone</strong>
+            <span>+254 700 000 000</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">
+            <strong>Email</strong>
+            <span>info@primewebsolutions.co.ke</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">💬</div>
+          <div class="contact-detail-text">
+            <strong>WhatsApp</strong>
+            <span>+254 700 000 000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal reveal-delay-2">
+      <h3>Request a Free Consultation</h3>
+      <div id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>FULL NAME</label>
+            <input type="text" placeholder="John Kamau" id="fname">
+          </div>
+          <div class="form-group">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" placeholder="john@company.com" id="femail">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>PHONE / WHATSAPP</label>
+          <input type="text" placeholder="+254 700 000 000" id="fphone">
+        </div>
+        <div class="form-group">
+          <label>BUSINESS UNIT OF INTEREST</label>
+          <select id="fservice">
+            <option value="">Select a service...</option>
+            <option>Investment Planning & Consulting</option>
+            <option>Trade Partnerships & Joint Ventures</option>
+            <option>Procurement, Supply Contracts & Tenders</option>
+            <option>Import Export Trade Financing</option>
+            <option>Tenders Financing & Reassigned Contracts</option>
+            <option>Project Management & Financing</option>
+            <option>Crowdfunding, Venture & Equity Financing</option>
+            <option>PPP — Public Private Partnerships</option>
+            <option>EPZ Trade Zoning Projects</option>
+            <option>Factory & Value Addition Financing</option>
+            <option>Franchise Business Consultancy</option>
+            <option>Africa Commodity Trading</option>
+            <option>Strategic Management & Analysis</option>
+            <option>Title Deed Loans & Financing</option>
+            <option>Green Energy Projects Consultancy</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>BRIEF MESSAGE</label>
+          <textarea placeholder="Tell us about your project, goals, or enquiry..." id="fmessage"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send Consultation Request →</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">✅</div>
+        <p>Thank you! Your request has been received. A specialist will contact you within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom:16px; display:inline-flex;">
+        <div class="nav-logo-mark"><span>P</span></div>
+        <div class="nav-brand-text">
+          <strong>Prime Web Solutions</strong>
+          <em>AFRICA'S BUSINESS PARTNER</em>
+        </div>
+      </a>
+      <p>Africa's premier full-service business consultancy and financing house — empowering growth across 18+ markets through 15 specialist business units.</p>
+    </div>
+    <div class="footer-col">
+      <h4>SERVICES</h4>
+      <a href="#services">Investment Planning</a>
+      <a href="#services">Trade Partnerships</a>
+      <a href="#services">Project Financing</a>
+      <a href="#africa">Commodity Trading</a>
+      <a href="#green">Green Energy</a>
+    </div>
+    <div class="footer-col">
+      <h4>FINANCING</h4>
+      <a href="#financing">Debt Funding</a>
+      <a href="#financing">Equity Financing</a>
+      <a href="#financing">Venture Capital</a>
+      <a href="#financing">Crowdfunding</a>
+      <a href="#financing">Title Deed Loans</a>
+    </div>
+    <div class="footer-col">
+      <h4>COMPANY</h4>
+      <a href="#about">About Us</a>
+      <a href="#why">Why Choose Us</a>
+      <a href="#process">How We Work</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact">Book Consultation</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Prime Web Solutions. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // NAV SCROLL
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // MOBILE MENU
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FORM SUBMIT
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    if (!name || !email) {
+      alert('Please fill in your name and email.');
+      return;
+    }
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  }
+
+  // ACTIVE NAV LINK
+  const sections = document.querySelectorAll('section[id], .hero[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
